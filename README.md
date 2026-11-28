@@ -4,6 +4,8 @@ A small, offline readiness checklist for migrating **your own** Docker Compose p
 
 Try the browser version without installing Node.js: [English](https://motsell.com/tools/motsell-compose-check-en.html?utm_source=github&utm_medium=repository&utm_campaign=compose_check_20261119&utm_content=browser_tool) · [Русский](https://motsell.com/tools/motsell-compose-check.html?utm_source=github&utm_medium=repository&utm_campaign=compose_check_20261119&utm_content=browser_tool). The browser checker keeps the supplied JSON on your device. Do not share normalized JSON that contains secrets.
 
+Working in VS Code? The [manual editor preview](https://github.com/motsell/compose-check/releases/tag/editor-v0.1.0) compares two local JSON exports and shows the findings in Output. Install the VSIX from GitHub Releases after checking its SHA-256; it is not a registry listing. Tested on VS Code 1.148.0, macOS ARM64, with remote/web windows unsupported.
+
 ## Optional Agent Skill / Скилл для агентов
 
 [Compose migration preflight](skills/compose-migration-preflight/SKILL.md) is a provider-neutral, read-only checklist for an agent reviewing a move or project split. It works without installing the checker; it does not authorize deployment, access to a host, or automatic installation of tools.
