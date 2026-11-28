@@ -69,6 +69,8 @@ The comparison JSON has `schemaVersion: 1`, `mode: "compare"`, `status: "manual_
 
 In a [real Compose normalization test with the synthetic PostgreSQL/Caddy starter](https://github.com/motsell/motsell/blob/775d47cc600090454fe851023a94c78f0ace8026/notes/compose-project-name.md), 0.2.0 found three changed physical volume names and two changed network names when the same project moved to a differently named directory. Using the same explicit project name eliminated those name changes, while bind-mount and build-context differences remained. No containers were started or volumes created; this was a configuration comparison, not data recovery.
 
+The separate [PostgreSQL restore drill](https://github.com/motsell/compose-migration-lab) runs that empty-volume scenario in a disposable Linux VM, restores three synthetic rows, and verifies the target after a restart while leaving the source intact. It tests recovery, not just configuration. No hosting purchase is required.
+
 The existing GitHub Action still analyzes one snapshot; comparison is available through the CLI.
 
 ### What it does not do
