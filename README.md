@@ -4,6 +4,20 @@ A small, offline readiness checklist for migrating **your own** Docker Compose p
 
 Try the browser version without installing Node.js: [English](https://motsell.com/tools/motsell-compose-check-en.html?utm_source=github&utm_medium=repository&utm_campaign=compose_check_20261119&utm_content=browser_tool) · [Русский](https://motsell.com/tools/motsell-compose-check.html?utm_source=github&utm_medium=repository&utm_campaign=compose_check_20261119&utm_content=browser_tool). The browser checker keeps the supplied JSON on your device. Do not share normalized JSON that contains secrets.
 
+## Optional Agent Skill / Скилл для агентов
+
+[Compose migration preflight](skills/compose-migration-preflight/SKILL.md) is a provider-neutral, read-only checklist for an agent reviewing a move or project split. It works without installing the checker; it does not authorize deployment, access to a host, or automatic installation of tools.
+
+Review the skill before installing it. If you choose the official [Skills CLI](https://vercel.com/kb/guide/agent-skills-creating-installing-and-sharing-reusable-agent-context), select only this skill:
+
+```sh
+npx skills add motsell/compose-check --skill compose-migration-preflight
+```
+
+The skill ships no executable scripts. In sensitive environments, use a reviewed revision and inspect changes before updating. It helps plan verification; it never certifies a migration or requires a purchase.
+
+Скилл сравнивает конфигурации до переноса и отделяет проверку настроек от фактического восстановления данных. Команды на сервере и изменение инфраструктуры требуют отдельного разрешения.
+
 ## English
 
 Requires a supported Node.js LTS release (22 or newer). No runtime dependencies. No daemons or credentials.
