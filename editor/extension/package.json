@@ -1,0 +1,37 @@
+{
+  "name": "compose-check",
+  "displayName": "MOTSELL Compose Check",
+  "description": "Compare two local normalized Docker Compose JSON exports before a migration.",
+  "version": "0.1.0",
+  "publisher": "motsell",
+  "license": "MIT",
+  "author": "MOTSELL",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "main": "./extension.cjs",
+  "extensionKind": ["ui"],
+  "activationEvents": ["onCommand:motsell.composeCheck.compare"],
+  "categories": ["Other"],
+  "keywords": ["docker", "compose", "migration", "preflight", "offline"],
+  "capabilities": {
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Comparison accepts two explicitly selected local files only."
+    },
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "motsell.composeCheck.compare",
+        "title": "Compare Compose JSON",
+        "category": "MOTSELL"
+      }
+    ]
+  },
+  "homepage": "https://github.com/motsell/compose-check",
+  "pricing": "Free"
+}
