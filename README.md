@@ -129,6 +129,8 @@ motsell-compose-check --file ./source.json --compare ./destination.json --lang r
 
 В [эксперименте с нормализацией тестового проекта PostgreSQL/Caddy](https://github.com/motsell/motsell/blob/775d47cc600090454fe851023a94c78f0ace8026/notes/compose-project-name.md) версия 0.2.0 обнаружила три изменившихся имени томов и два имени сетей после смены каталога. Явное одинаковое имя проекта устранило эти различия; изменения путей bind mount и build context остались. Контейнеры не запускались, данные не восстанавливали.
 
+Отдельный [практикум по восстановлению PostgreSQL](https://github.com/motsell/compose-migration-lab/blob/main/README.ru.md) воспроизводит смену тома уже на запущенных контейнерах. В одноразовой Linux-VM восстанавливаем три тестовые записи и проверяем их после перезапуска; исходный том остаётся нетронутым.
+
 GitHub Action — необязательная обёртка CLI для ручного запуска (`workflow_dispatch`) в доверенной рабочей среде. Она, как и прежде, анализирует один JSON. Передаётся только путь к уже подготовленному нормализованному JSON внутри workspace, не содержимое файла. Не публикуйте секреты в репозитории, логах или артефактах. По умолчанию важные подсказки не останавливают job; ошибка ввода или проверки всегда останавливает. Пример и настройки приведены в английском разделе выше.
 
 [Быстрый старт Docker Compose на VPS и проверенный комплект](https://motsell.com/ru/vps-docker?utm_source=github&utm_medium=repository&utm_campaign=compose_check_20261119&utm_content=readme_main_quick_start_ru#docker-quick-start). [Посмотреть цены на VPS в Германии и Финляндии](https://motsell.com/ru/vps-docker?utm_source=github&utm_medium=repository&utm_campaign=compose_check_20261119&utm_content=readme_main_order_ru#order).
