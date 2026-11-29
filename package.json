@@ -1,11 +1,18 @@
 {
   "name": "@motsell/compose-check",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Offline Docker Compose migration checklist and source/destination comparison for normalized JSON",
   "type": "module",
   "license": "MIT",
   "author": "MOTSELL",
-  "homepage": "https://motsell.com/tools/motsell-compose-check.html",
+  "homepage": "https://motsell.com/tools/motsell-compose-check-en.html?utm_source=npm&utm_medium=package&utm_campaign=compose_check_20261119&utm_content=browser_tool",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/motsell/compose-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/motsell/compose-check/issues"
+  },
   "bin": {
     "motsell-compose-check": "bin/compose-check.mjs"
   },

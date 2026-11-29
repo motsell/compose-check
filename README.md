@@ -24,13 +24,13 @@ The skill ships no executable scripts. In sensitive environments, use a reviewed
 
 Requires a supported Node.js LTS release (22 or newer). No runtime dependencies. No daemons or credentials.
 
-For comparison mode, download the [0.2.0 release package](https://github.com/motsell/compose-check/releases/tag/v0.2.0) or install it directly:
+Install comparison mode from [npm, version 0.2.1](https://www.npmjs.com/package/@motsell/compose-check/v/0.2.1):
 
 ```sh
-npm install -g https://github.com/motsell/compose-check/releases/download/v0.2.0/motsell-compose-check-0.2.0.tgz
+npm install -g @motsell/compose-check@0.2.1
 ```
 
-The npm registry still serves `0.1.0` (single-snapshot mode).
+The earlier [0.2.0 GitHub release package](https://github.com/motsell/compose-check/releases/tag/v0.2.0) remains available unchanged.
 
 Run from a source checkout without installing the package:
 
@@ -104,7 +104,11 @@ Use a non-secret fixture or prepare the file in a separate trusted step. Do not 
 
 Нужна поддерживаемая LTS-версия Node.js (22 или новее). Установки дополнительных зависимостей не требуется.
 
-Версия со сравнением конфигураций — [0.2.0 на GitHub](https://github.com/motsell/compose-check/releases/tag/v0.2.0). В реестре npm пока доступна версия 0.1.0, которая проверяет один файл.
+Сравнение конфигураций доступно в [npm 0.2.1](https://www.npmjs.com/package/@motsell/compose-check/v/0.2.1) и в предыдущем [релизе 0.2.0 на GitHub](https://github.com/motsell/compose-check/releases/tag/v0.2.0):
+
+```sh
+npm install -g @motsell/compose-check@0.2.1
+```
 
 Из каталога локального релиза:
 
