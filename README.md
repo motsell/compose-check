@@ -6,6 +6,8 @@ Try the browser version without installing Node.js: [English](https://motsell.co
 
 Working in VS Code? The [manual editor preview](https://github.com/motsell/compose-check/releases/tag/editor-v0.1.0) compares two local JSON exports and shows the findings in Output. Install the VSIX from GitHub Releases after checking its SHA-256; it is not a registry listing. Tested on VS Code 1.148.0, macOS ARM64, with remote/web windows unsupported.
 
+Using Dev Containers? The [Feature 0.2.1 preview](https://github.com/motsell/compose-check/releases/tag/devcontainer-v0.2.1) installs the CLI without npm in a Linux container with Node.js 22+. Setup and checksum are in the release notes.
+
 ## Optional Agent Skill / Скилл для агентов
 
 [Compose migration preflight](skills/compose-migration-preflight/SKILL.md) is a provider-neutral, read-only checklist for an agent reviewing a move or project split. It works without installing the checker; it does not authorize deployment, access to a host, or automatic installation of tools.
@@ -103,6 +105,8 @@ Use a non-secret fixture or prepare the file in a separate trusted step. Do not 
 Локальная предварительная проверка готовности **вашего** Docker Compose-проекта к переносу. Подсказки охватывают тома и резервные копии, публикацию портов, зависимости от файлов хоста, порядок запуска, архитектуру и внешние ресурсы. Это не валидатор спецификации Compose, не аудит безопасности и не средство миграции.
 
 Нужна поддерживаемая LTS-версия Node.js (22 или новее). Установки дополнительных зависимостей не требуется.
+
+Для Dev Containers есть [предварительная версия Feature 0.2.1](https://github.com/motsell/compose-check/releases/tag/devcontainer-v0.2.1). CLI устанавливается без npm в Linux-контейнер с Node.js 22+. Инструкция и контрольная сумма архива в описании релиза.
 
 Сравнение конфигураций доступно в [npm 0.2.1](https://www.npmjs.com/package/@motsell/compose-check/v/0.2.1) и в предыдущем [релизе 0.2.0 на GitHub](https://github.com/motsell/compose-check/releases/tag/v0.2.0):
 
