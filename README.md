@@ -6,7 +6,7 @@ Try the browser version without installing Node.js: [English](https://motsell.co
 
 Working in VS Code? The [manual editor preview](https://github.com/motsell/compose-check/releases/tag/editor-v0.1.0) compares two local JSON exports and shows the findings in Output. Install the VSIX from GitHub Releases after checking its SHA-256; it is not a registry listing. Tested on VS Code 1.148.0, macOS ARM64, with remote/web windows unsupported.
 
-Using Dev Containers? The [Feature 0.2.1 preview](https://github.com/motsell/compose-check/releases/tag/devcontainer-v0.2.1) installs the CLI without npm in a Linux container with Node.js 22+. Setup and checksum are in the release notes.
+Using Dev Containers with Node.js 22 or newer on Linux? Add `"ghcr.io/motsell/compose-check/compose-check:0.2.1": {}` to `features` in `devcontainer.json`. The Feature installs the CLI without npm. The [release archive and checksum](https://github.com/motsell/compose-check/releases/tag/devcontainer-v0.2.1) are also available.
 
 ## Optional Agent Skill / Скилл для агентов
 
@@ -106,7 +106,7 @@ Use a non-secret fixture or prepare the file in a separate trusted step. Do not 
 
 Нужна поддерживаемая LTS-версия Node.js (22 или новее). Установки дополнительных зависимостей не требуется.
 
-Для Dev Containers есть [предварительная версия Feature 0.2.1](https://github.com/motsell/compose-check/releases/tag/devcontainer-v0.2.1). CLI устанавливается без npm в Linux-контейнер с Node.js 22+. Инструкция и контрольная сумма архива в описании релиза.
+Для Linux-контейнера с Node.js 22 или новее добавьте `"ghcr.io/motsell/compose-check/compose-check:0.2.1": {}` в раздел `features` файла `devcontainer.json`. CLI установится без npm. [Архив релиза и контрольная сумма](https://github.com/motsell/compose-check/releases/tag/devcontainer-v0.2.1) тоже доступны.
 
 Сравнение конфигураций доступно в [npm 0.2.1](https://www.npmjs.com/package/@motsell/compose-check/v/0.2.1) и в предыдущем [релизе 0.2.0 на GitHub](https://github.com/motsell/compose-check/releases/tag/v0.2.0):
 
