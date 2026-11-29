@@ -1,0 +1,170 @@
+name: Publish Compose Check Dev Container Feature 0.2.1
+
+on:
+  workflow_dispatch:
+
+permissions:
+  packages: write
+
+concurrency:
+  group: compose-check-feature-0.2.1
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'motsell/compose-check' && github.ref == 'refs/heads/main' && github.actor == 'motsell' && github.run_attempt == '1'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Prepare the exact published Feature and pinned CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 022
+          work="$RUNNER_TEMP/motsell-feature-0.2.1"
+          mkdir -m 0700 "$work"
+          mkdir -p "$work/src/compose-check" "$work/cli"
+          cd "$work"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 --max-filesize 40000 \
+            https://github.com/motsell/compose-check/releases/download/devcontainer-v0.2.1/devcontainer-feature-compose-check.tgz -o feature.tar
+          test "$(stat -c '%s' feature.tar)" -eq 31744
+          printf '%s  %s\n' e61f2dfd18873f8eda6482d799d4865861cd2a8df9c34d34247ab14c06fe9397 feature.tar | sha256sum -c -
+          tar -xf feature.tar -C src/compose-check --no-same-owner --no-same-permissions
+          (
+            cd src/compose-check
+            sha256sum -c <<'CHECKSUMS'
+          587abb55de3ecc87364692276d2ad225cb99746ae1ac4356ad344acf19100cc2  LICENSE
+          fb0b5e045014fb83f4f64092b83ef3c8404e1be2717a8e2ddd335865291bea53  NOTES.md
+          2d0545f68e0a3ae935939c40bf4eb849e6651bc517b85543117cc41dcc0d802f  devcontainer-feature.json
+          6dfe81c768b1b8a0f32f55cd6f6e8ca043666cbe09bbd861e3f829126d1f8f01  install.sh
+          f693bd9895b462d9d3fbb99d3dfec0115015c989b703e9bb255c1d84da01d23e  motsell-compose-check-0.2.1.tgz
+          CHECKSUMS
+            test "$(find . -mindepth 1 -maxdepth 1 -type f | wc -l)" -eq 5
+            test "$(find . -mindepth 1 -maxdepth 1 | wc -l)" -eq 5
+            test "$(stat -c '%a' install.sh)" = 755
+            for item in LICENSE NOTES.md devcontainer-feature.json motsell-compose-check-0.2.1.tgz; do
+              test "$(stat -c '%a' "$item")" = 644
+            done
+          )
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --max-time 60 --max-filesize 1000000 \
+            https://registry.npmjs.org/@devcontainers/cli/-/cli-0.91.0.tgz -o cli.tgz
+          test "$(stat -c '%s' cli.tgz)" -eq 617509
+          printf '%s  %s\n' d83e2291a799818ea8abfba634f0bb699f05a8df21376feefb07bb631844f41f cli.tgz | sha256sum -c -
+          tar -xzf cli.tgz -C cli --no-same-owner --no-same-permissions
+          test "$(node cli/package/devcontainer.js --version)" = 0.91.0
+      - name: Smoke-test the Feature in an isolated Linux x86-64 container
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = x86_64
+          feature="$RUNNER_TEMP/motsell-feature-0.2.1/src/compose-check"
+          image='docker.io/library/node@sha256:e0e989b967dacc279681ed81774b2ce9eeebbb0efb8e0c427573235bebf1eda1'
+          docker pull "$image"
+          docker run --rm -i --network none --pull never --mount "type=bind,src=$feature,dst=/feature,readonly" --entrypoint /bin/bash "$image" -s <<'SMOKE'
+          set -euo pipefail
+          bash /feature/install.sh
+          test "$(readlink /usr/local/bin/motsell-compose-check)" = /usr/local/lib/motsell-compose-check-0.2.1/bin/compose-check.mjs
+          runuser -u node -- motsell-compose-check --help > /tmp/help.txt
+          grep -q -- '--compare' /tmp/help.txt
+          set +e
+          printf '%s\n' '{"name":"synthetic","services":{"testdb":{"image":"postgres:17"}}}' | runuser -u node -- motsell-compose-check --json > /tmp/result.json
+          status=$?
+          set -e
+          test "$status" -eq 1
+          node -e 'const r=require("/tmp/result.json"); if(r.schemaVersion!==1||!r.findings.some(f=>f.code==="DATA_MOUNT_NOT_FOUND")) process.exit(1)'
+          SMOKE
+      - name: Publish the Feature and its collection metadata to GHCR
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/motsell-feature-0.2.1"
+          export DOCKER_CONFIG="$work/docker-config"
+          mkdir -m 0700 "$DOCKER_CONFIG"
+          test "$(find "$work/src" -mindepth 1 -maxdepth 1 | wc -l)" -eq 1
+          node "$work/cli/package/devcontainer.js" features publish "$work/src" \
+            --registry ghcr.io --namespace motsell/compose-check --oci-auth-hardening --log-level info
+      - name: Verify both private OCI packages before changing visibility
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/motsell-feature-0.2.1"
+          node <<'VERIFY'
+          const assert = require('node:assert/strict');
+          const { createHash } = require('node:crypto');
+          const fs = require('node:fs');
+          const origin = 'https://ghcr.io';
+          const digest = bytes => 'sha256:' + createHash('sha256').update(bytes).digest('hex');
+          const metadata = JSON.parse(fs.readFileSync('src/compose-check/devcontainer-feature.json'));
+          const basic = 'Basic ' + Buffer.from('motsell:' + process.env.GITHUB_TOKEN).toString('base64');
+          const accept = 'application/vnd.oci.image.manifest.v1+json';
+          const get = (url, headers = {}, redirect = 'error') =>
+            fetch(url, { headers, redirect, signal: AbortSignal.timeout(30000) });
+          async function read(namespace, tags, mediaType, limit) {
+            const endpoint = new URL(origin + '/token');
+            endpoint.searchParams.set('service', 'ghcr.io');
+            endpoint.searchParams.set('scope', 'repository:' + namespace + ':pull');
+            const auth = await get(endpoint, { Authorization: basic });
+            assert(auth.ok, 'registry authorization failed');
+            const { token } = await auth.json();
+            assert(typeof token === 'string' && token.length > 0);
+            const headers = { Authorization: 'Bearer ' + token, Accept: accept };
+            const manifests = [];
+            for (const tag of tags) {
+              const r = await get(origin + '/v2/' + namespace + '/manifests/' + tag, headers);
+              assert(r.ok, 'registry manifest unavailable');
+              const bytes = Buffer.from(await r.arrayBuffer());
+              assert(bytes.length <= 65536 && digest(bytes) === r.headers.get('docker-content-digest'));
+              manifests.push({ manifest: JSON.parse(bytes), hash: digest(bytes) });
+            }
+            assert(manifests.every(m => m.hash === manifests[0].hash), 'inconsistent tag digests');
+            const { manifest, hash } = manifests[0];
+            assert(manifest.schemaVersion === 2 && manifest.layers.length === 1);
+            assert(manifest.config.digest === 'sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a');
+            const layer = manifest.layers[0];
+            assert(layer.mediaType === mediaType && Number.isInteger(layer.size) && layer.size > 0 && layer.size <= limit);
+            assert(/^sha256:[a-f0-9]{64}$/.test(layer.digest));
+            let blob = await get(origin + '/v2/' + namespace + '/blobs/' + layer.digest, { Authorization: headers.Authorization }, 'manual');
+            if (blob.status === 307 || blob.status === 302) {
+              const destination = new URL(blob.headers.get('location'));
+              assert(destination.origin === 'https://pkg-containers.githubusercontent.com' && !destination.username && !destination.password);
+              blob = await get(destination); // Do not forward registry credentials.
+            }
+            assert(blob.ok, 'registry layer unavailable');
+            const bytes = Buffer.from(await blob.arrayBuffer());
+            assert(bytes.length === layer.size && digest(bytes) === layer.digest, 'layer identity mismatch');
+            return { bytes, manifest, hash, layerHash: layer.digest };
+          }
+          (async () => {
+            const f = await read('motsell/compose-check/compose-check', ['0.2.1','0.2','0','latest'], 'application/vnd.devcontainers.layer.v1+tar', 65536);
+            assert.deepEqual(JSON.parse(f.manifest.annotations['dev.containers.metadata']), metadata);
+            fs.writeFileSync('registry-feature.tar', f.bytes, { flag: 'wx', mode: 0o600 });
+            const c = await read('motsell/compose-check', ['latest'], 'application/vnd.devcontainers.collection.layer.v1+json', 4096);
+            assert.deepEqual(JSON.parse(c.bytes), { sourceInformation: { source: 'devcontainer-cli' }, features: [metadata] });
+            console.log('Verified private feature:', f.hash, f.layerHash);
+            console.log('Verified private collection:', c.hash, c.layerHash);
+          })().catch(() => { console.error('Private registry readback failed; do not change visibility'); process.exitCode = 1; });
+          VERIFY
+          unset GITHUB_TOKEN
+          python3 - <<'PY'
+          import hashlib, pathlib, stat, tarfile
+          source = pathlib.Path('src/compose-check')
+          expected = {p.name: p for p in source.iterdir()}
+          with tarfile.open('registry-feature.tar', 'r:*') as archive:
+              members = archive.getmembers()
+              assert len(members) == 6
+              assert members[0].name in ('.', './') and members[0].isdir()
+              files = {}
+              for member in members[1:]:
+                  name = member.name.removeprefix('./')
+                  assert name in expected and name not in files and member.isfile()
+                  assert member.mode == stat.S_IMODE(expected[name].stat().st_mode)
+                  contents = archive.extractfile(member).read()
+                  assert contents == expected[name].read_bytes()
+                  files[name] = hashlib.sha256(contents).hexdigest()
+              assert set(files) == set(expected)
+          print('Verified exact five Feature files and modes:', sorted(files))
+          PY
