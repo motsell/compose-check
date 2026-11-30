@@ -75,6 +75,8 @@ In a [real Compose normalization test with the synthetic PostgreSQL/Caddy starte
 
 The separate [PostgreSQL restore drill](https://github.com/motsell/compose-migration-lab) runs that empty-volume scenario in a disposable Linux VM, restores three synthetic rows, and verifies the target after a restart while leaving the source intact. It tests recovery, not just configuration. No hosting purchase is required.
 
+Before choosing a destination disk, [estimate space for the restored database, retained dumps and temporary files](https://motsell.com/en/vps-docker?utm_source=github&utm_medium=repository&utm_campaign=compose_check_20261119&utm_content=disk_fit_en#migration-disk-fit). The worksheet uses the sizes you enter; it does not measure your database.
+
 The existing GitHub Action still analyzes one snapshot; comparison is available through the CLI.
 
 ### What it does not do
@@ -142,6 +144,8 @@ motsell-compose-check --file ./source.json --compare ./destination.json --lang r
 В [эксперименте с нормализацией тестового проекта PostgreSQL/Caddy](https://github.com/motsell/motsell/blob/775d47cc600090454fe851023a94c78f0ace8026/notes/compose-project-name.md) версия 0.2.0 обнаружила три изменившихся имени томов и два имени сетей после смены каталога. Явное одинаковое имя проекта устранило эти различия; изменения путей bind mount и build context остались. Контейнеры не запускались, данные не восстанавливали.
 
 Отдельный [практикум по восстановлению PostgreSQL](https://github.com/motsell/compose-migration-lab/blob/main/README.ru.md) воспроизводит смену тома уже на запущенных контейнерах. В одноразовой Linux-VM восстанавливаем три тестовые записи и проверяем их после перезапуска; исходный том остаётся нетронутым.
+
+Перед выбором диска [посчитайте, сколько места займут восстановленная база, сохранённые дампы и временные файлы](https://motsell.com/ru/vps-docker?utm_source=github&utm_medium=repository&utm_campaign=compose_check_20261119&utm_content=disk_fit_ru#migration-disk-fit). Калькулятор использует ваши оценки объёмов, а не измеряет базу сам.
 
 GitHub Action — необязательная обёртка CLI для ручного запуска (`workflow_dispatch`) в доверенной рабочей среде. Она, как и прежде, анализирует один JSON. Передаётся только путь к уже подготовленному нормализованному JSON внутри workspace, не содержимое файла. Не публикуйте секреты в репозитории, логах или артефактах. По умолчанию важные подсказки не останавливают job; ошибка ввода или проверки всегда останавливает. Пример и настройки приведены в английском разделе выше.
 
