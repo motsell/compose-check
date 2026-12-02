@@ -8,6 +8,8 @@ Working in VS Code? The [manual editor preview](https://github.com/motsell/compo
 
 Using Dev Containers with Node.js 22 or newer on Linux? Add `"ghcr.io/motsell/compose-check/compose-check:0.2.1": {}` to `features` in `devcontainer.json`. The Feature installs the CLI without npm. The [release archive and checksum](https://github.com/motsell/compose-check/releases/tag/devcontainer-v0.2.1) are also available.
 
+The [Buildkite plugin (v0.1.0)](https://github.com/motsell/compose-check-buildkite-plugin/tree/08fc1f857acee2c977f5e20c746e3589414367f1) compares two prepared JSON files in the checkout before the command step runs. Use it in trusted jobs and pin the reviewed commit.
+
 ## Optional Agent Skill / Скилл для агентов
 
 [Compose migration preflight](skills/compose-migration-preflight/SKILL.md) is a provider-neutral, read-only checklist for an agent reviewing a move or project split. It works without installing the checker; it does not authorize deployment, access to a host, or automatic installation of tools.
@@ -109,6 +111,8 @@ Use a non-secret fixture or prepare the file in a separate trusted step. Do not 
 Нужна поддерживаемая LTS-версия Node.js (22 или новее). Установки дополнительных зависимостей не требуется.
 
 Для Linux-контейнера с Node.js 22 или новее добавьте `"ghcr.io/motsell/compose-check/compose-check:0.2.1": {}` в раздел `features` файла `devcontainer.json`. CLI установится без npm. [Архив релиза и контрольная сумма](https://github.com/motsell/compose-check/releases/tag/devcontainer-v0.2.1) тоже доступны.
+
+[Плагин для Buildkite (v0.1.0)](https://github.com/motsell/compose-check-buildkite-plugin/tree/08fc1f857acee2c977f5e20c746e3589414367f1) сравнивает два подготовленных JSON-файла в рабочей копии репозитория до запуска команды. Закрепите версию по SHA проверенного коммита и используйте плагин только в доверенных заданиях.
 
 Сравнение конфигураций доступно в [npm 0.2.1](https://www.npmjs.com/package/@motsell/compose-check/v/0.2.1) и в предыдущем [релизе 0.2.0 на GitHub](https://github.com/motsell/compose-check/releases/tag/v0.2.0):
 
