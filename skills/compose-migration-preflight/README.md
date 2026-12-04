@@ -14,4 +14,4 @@ You can also compare sanitized configurations with the [browser tool](https://mo
 
 [Сравнить конфигурации в браузере](https://motsell.com/tools/motsell-compose-check.html?utm_source=github&utm_medium=repository&utm_campaign=compose_check_20261119&utm_content=browser_tool) · [Рассчитать запас диска для переноса на VPS](https://motsell.com/ru/vps-docker?utm_source=github&utm_medium=repository&utm_campaign=compose_check_20261119&utm_content=disk_fit_ru#migration-disk-fit)
 
-MOTSELL Engineering. [Исходный код и лицензия MIT](../../README.md).
+MOTSELL Engineering. [Source / исходный код (MIT)](https://github.com/motsell/compose-check).
